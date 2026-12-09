@@ -1,31 +1,42 @@
 # Cloudflare Pages deployment
 
-## Connect GitHub
+## Option A — Connect GitHub (simplest)
 1. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git.
-2. Select `smmorsalin3164-tazim/petsphere` and production branch `main`.
-3. Framework preset: None; build command: leave empty; build output directory: `/`.
-4. Deploy. The site is not live until this completes successfully.
+2. Select `smmorsalin3164-tazim/petsphere`, production branch `main`.
+3. Framework preset: None; build command: `node scripts/build.mjs`; build output directory: `dist`.
+4. Deploy. The public site exists only after Cloudflare reports a successful deployment.
 
-## Create D1
-1. Cloudflare Dashboard → Storage & databases → D1 SQL database → Create.
-2. Name the database `petsphere-db`; copy its database ID.
-3. Replace `REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID` in `wrangler.toml`.
-4. In the Pages project, Settings → Functions → D1 database bindings: variable name `DB`, choose `petsphere-db`.
-5. Apply `database/schema.sql` to the intended D1 database once using the D1 console or Wrangler.
+## Option B — Automatic deployment from GitHub Actions
+The repository includes `.github/workflows/deploy-cloudflare.yml`. In GitHub → Settings → Secrets and variables → Actions, create:
+- `CLOUDFLARE_API_TOKEN`: a narrowly scoped token with the permissions needed to deploy to the intended Pages project.
+- `CLOUDFLARE_ACCOUNT_ID`: your Cloudflare account identifier (not a secret, but store it as a repository secret for workflow convenience).
 
-## Verify
-- Open `/api/health`; the JSON response reports whether D1 is bound.
-- Open `/api/categories`.
-- Submit the partner interest form after D1 is configured and the schema has been applied.
-- Inspect Pages Functions logs if a request fails.
+Never paste the token into chat or commit it. Once both secrets exist and the Cloudflare Pages project `petsphere` has been created, pushes to the configured paths on main can deploy automatically. You can also run the workflow manually from Actions.
 
-## Before public launch
-- Replace the temporary SVG mark with the owner-approved final PetSphere logo.
-- Replace sample catalogue data with real, permissioned seller listings.
-- Implement secure authentication, role-based permissions, seller verification and admin tools.
-- Complete and test cart, checkout, COD, order status, cancellation, refund and notification flows.
-- Publish privacy, terms, seller agreement, returns/refunds, delivery and complaint policies.
-- Confirm current Bangladesh legal requirements and payment-provider terms with qualified local advice.
-- Configure support contacts, backups, monitoring, abuse controls and custom domain.
+## D1 database setup
+1. Cloudflare Dashboard → Storage & databases → D1 SQL database → Create database `petsphere-db`.
+2. Open the Pages project → Settings → Functions → D1 database bindings.
+3. Add binding variable name `DB` and select `petsphere-db`.
+4. Apply `database/schema.sql` to this new database once using the D1 console or Wrangler.
+5. Check `/api/health`; it should report `database: true`.
 
-Never commit API keys, passwords, admin secrets, Cloudflare credentials or customer data to GitHub.
+The database ID and credentials intentionally do not live in Git. The D1 binding is configured in the Cloudflare dashboard.
+
+## Smoke checks
+- `/` renders the storefront.
+- `/api/health` reports service and database binding status.
+- `/api/categories` returns category data.
+- `/api/listings` returns only approved product listings when D1 is configured.
+- Submit the partner interest form only after the schema is applied.
+
+## Before public commerce
+- Replace temporary logo with the approved brand asset.
+- Add real seller listings only with seller permission and admin approval.
+- Implement secure authentication, customer/seller/admin dashboards and role-based authorisation.
+- Implement server-side cart validation, one-seller checkout, COD order lifecycle, refunds and notifications.
+- Implement service booking and verified adoption/rescue workflows.
+- Complete security review, rate limits, backup/restore drill and end-to-end tests.
+- Complete privacy, terms, seller agreement, returns/refunds, delivery and complaint policies with current Bangladesh legal review.
+- Confirm support contacts, delivery coverage, payment-provider merchant approval and settlement rules.
+
+No payment gateway, courier integration, paid subscription or commission rate is assumed to be agreed.

@@ -14,12 +14,12 @@
 - Search, category and Dhaka-area filters, favourites, product detail preview and browser-only cart preview.
 - Partner interest form and API endpoints for health, categories, approved product listings and partner leads.
 - Expanded D1 data model for users/sessions, sellers, listings, customers/addresses, orders/items, service bookings, adoption applications, partner leads, reviews, favourites, moderation reports, seller settlements and admin audit.
-- Static build script and GitHub Actions repository validation.
+- Static build script and GitHub Actions repository validation (latest validation run passed).
 - Optional Cloudflare Pages deployment workflow.
 - 404, privacy and terms draft pages, security policy, .gitignore, setup guide, feature specification, operating strategy and launch checklist.
 
 ## What is not live or not completed
-- Cloudflare Pages is not connected/deployed by this repository work; no Cloudflare account access was available.
+- Static build in GitHub Actions passed. Cloudflare Pages deploy step was skipped because Cloudflare credentials are not configured; no public deployment is confirmed.
 - D1 has not been created, bound or migrated. Partner form cannot save until D1 is configured and schema applied.
 - Product cards currently use demo data unless approved listings are present in D1.
 - Cart is a browser-side preview; no real checkout or order creation.

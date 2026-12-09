@@ -1,0 +1,29 @@
+name: PetSphere checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check "functions/api/[[path]].js"
+          node --check scripts/build.mjs
+          node --check scripts/check-project.mjs
+      - name: Check repository structure and schema
+        run: node scripts/check-project.mjs
+      - name: Build static site
+        run: node scripts/build.mjs
+      - name: Confirm public build
+        run: test -f dist/index.html && test -f dist/assets/petsphere-mark.svg

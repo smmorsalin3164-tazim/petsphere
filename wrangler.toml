@@ -1,0 +1,9 @@
+name = "petsphere"
+compatibility_date = "2026-12-19"
+pages_build_output_dir = "./dist"
+
+# Create a D1 database and add its database_id before enabling the DB binding.
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "petsphere-db"
+# database_id = "REPLACE_WITH_REAL_DATABASE_ID"

@@ -1,0 +1,1 @@
+{"name":"petsphere","version":"1.0.0","private":true,"description":"Bilingual pet directory and marketplace foundation for Bangladesh","scripts":{"build":"node scripts/build.mjs","check":"node scripts/check-project.mjs"},"devDependencies":{"wrangler":"^4.0.0"}}

@@ -1,0 +1,3 @@
+# Operating strategy
+
+PetSphere will start with a Bangladesh-first directory and expand city by city. Business profiles must be reviewed before being marked approved. Listings should show clear categories, location and contact methods. Any sponsored placement must be labelled. Reviews must be moderated for abuse and must not be fabricated. Adoption posts require responsible rehoming practices and basic welfare checks. Veterinary content must not be presented as a substitute for professional diagnosis.
